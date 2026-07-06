@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Waste Gold Extractor Calculator</title>
+    <link rel="stylesheet" href="{{ url_with_static if url_with_static else url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>RecycleGold ♻️</h1>
+    <p class="subtitle">Waste to Wealth Calculator for E-Scrap Processing</p>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+        <div class="form-group">
+            <label for="weight">Weight of Tech Scrap (in kg):</label>
+            <input type="number" step="0.01" id="weight" name="weight" placeholder="e.g., 5.5" required>
+        </div>
+
+        <div class="form-group">
+            <label for="scrap_type">Type of E-Waste:</label>
+            <select id="scrap_type" name="scrap_type">
+                <option value="high_motherboard">High-Grade Motherboards (Telecom/Server)</option>
+                <option value="low_motherboard">Low-Grade Motherboards (Standard PC)</option>
+                <option value="ram_cpu">CPUs / RAM Gold-Fingers</option>
+                <option value="mixed_ewaste">Mixed Household E-Waste</option>
+            </select>
+        </div>
+
+        <button type="submit">Calculate Extraction Metrics</button>
+    </form>
+
+    {% if results %}
+        <div class="results-section">
+            <div class="gold-badge">
+                <h4>Estimated Gold Recoverable</h4>
+                <h2>{{ results.gold_g }} grams</h2>
+                <p>Est. Market Value: ${{ results.value_usd }} USD</p>
+            </div>
+
+            <h3>Chemical Requirements (Aqua Regia Method)</h3>
+            <div class="metrics-grid">
+                <div class="card chem">
+                    <h4>Hydrochloric Acid (HCl)</h4>
+                    <p>{{ results.hcl_ml }} mL</p>
+                    <small>Molarity: {{ results.hcl_molarity }}</small>
+                </div>
+                <div class="card chem">
+                    <h4>Nitric Acid (HNO₃)</h4>
+                    <p>{{ results.hno3_ml }} mL</p>
+                    <small>Molarity: {{ results.hno3_molarity }}</small>
+                </div>
+            </div>
+
+            <h3 style="margin-top:20px;">Sustainability & Safety Metrics</h3>
+            <div class="metrics-grid">
+                <div class="card">
+                    <h4>CO₂ Emissions Avoided</h4>
+                    <p>🍃 {{ results.co2_saved_kg }} kg</p>
+                </div>
+                <div class="card">
+                    <h4>Neutralizer Required</h4>
+                    <p>🧪 ~{{ results.bicarbonate_g }}g NaHCO₃</p>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <strong>⚠️ Safety Warning:</strong> Aqua Regia is highly corrosive and generates toxic chlorine and nitrogen dioxide gases. Extraction should only be completed in a certified laboratory environment equipped with a fume hood and proper personal protective equipment (PPE).
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
