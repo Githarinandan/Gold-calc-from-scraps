@@ -3,77 +3,178 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-Waste Gold Extractor Calculator</title>
-    <link rel="stylesheet" href="{{ url_with_static if url_with_static else url_for('static', filename='style.css') }}">
+    <title>RecycleGold Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-<div class="container">
-    <h1>RecycleGold ♻️</h1>
-    <p class="subtitle">Waste to Wealth Calculator for E-Scrap Processing</p>
+<div class="dashboard-wrapper">
+    <!-- Header Section -->
+    <header class="main-header">
+        <div class="logo-area">
+            <span class="icon-orb">♻️</span>
+            <div>
+                <h1>RecycleGold</h1>
+                <p class="tagline">E-Waste to Precious Metal Valuation Tool</p>
+            </div>
+        </div>
+    </header>
 
+    <!-- Error Toast Notification -->
     {% if error %}
-        <div class="error">{{ error }}</div>
-    {% endif %}
-
-    <form method="POST">
-        <div class="form-group">
-            <label for="weight">Weight of Tech Scrap (in kg):</label>
-            <input type="number" step="0.01" id="weight" name="weight" placeholder="e.g., 5.5" required>
-        </div>
-
-        <div class="form-group">
-            <label for="scrap_type">Type of E-Waste:</label>
-            <select id="scrap_type" name="scrap_type">
-                <option value="high_motherboard">High-Grade Motherboards (Telecom/Server)</option>
-                <option value="low_motherboard">Low-Grade Motherboards (Standard PC)</option>
-                <option value="ram_cpu">CPUs / RAM Gold-Fingers</option>
-                <option value="mixed_ewaste">Mixed Household E-Waste</option>
-            </select>
-        </div>
-
-        <button type="submit">Calculate Extraction Metrics</button>
-    </form>
-
-    {% if results %}
-        <div class="results-section">
-            <div class="gold-badge">
-                <h4>Estimated Gold Recoverable</h4>
-                <h2>{{ results.gold_g }} grams</h2>
-                <p>Est. Market Value: ${{ results.value_usd }} USD</p>
-            </div>
-
-            <h3>Chemical Requirements (Aqua Regia Method)</h3>
-            <div class="metrics-grid">
-                <div class="card chem">
-                    <h4>Hydrochloric Acid (HCl)</h4>
-                    <p>{{ results.hcl_ml }} mL</p>
-                    <small>Molarity: {{ results.hcl_molarity }}</small>
-                </div>
-                <div class="card chem">
-                    <h4>Nitric Acid (HNO₃)</h4>
-                    <p>{{ results.hno3_ml }} mL</p>
-                    <small>Molarity: {{ results.hno3_molarity }}</small>
-                </div>
-            </div>
-
-            <h3 style="margin-top:20px;">Sustainability & Safety Metrics</h3>
-            <div class="metrics-grid">
-                <div class="card">
-                    <h4>CO₂ Emissions Avoided</h4>
-                    <p>🍃 {{ results.co2_saved_kg }} kg</p>
-                </div>
-                <div class="card">
-                    <h4>Neutralizer Required</h4>
-                    <p>🧪 ~{{ results.bicarbonate_g }}g NaHCO₃</p>
-                </div>
-            </div>
-
-            <div class="warning-box">
-                <strong>⚠️ Safety Warning:</strong> Aqua Regia is highly corrosive and generates toxic chlorine and nitrogen dioxide gases. Extraction should only be completed in a certified laboratory environment equipped with a fume hood and proper personal protective equipment (PPE).
-            </div>
+        <div class="error-banner">
+            <span class="error-icon">⚠️</span>
+            <p>{{ error }}</p>
         </div>
     {% endif %}
+
+    <!-- Main Workspace Layout -->
+    <main class="workspace-grid">
+        
+        <!-- Input Panel Card -->
+        <section class="panel-card input-panel">
+            <div class="panel-header">
+                <h3>Calculation Parameters</h3>
+                <p>Input batch weights to simulate chemical processing requirements.</p>
+            </div>
+            
+            <form method="POST" class="interactive-form">
+                <div class="form-group">
+                    <label for="weight">Batch Weight of Tech Scrap</label>
+                    <div class="input-wrapper">
+                        <input type="number" step="0.01" id="weight" name="weight" placeholder="0.00" required>
+                        <span class="unit-badge">KG</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="scrap_type">E-Waste Classification Feedstock</label>
+                    <div class="select-wrapper">
+                        <select id="scrap_type" name="scrap_type">
+                            <option value="high_motherboard">High-Grade Motherboards (Server/Telecom)</option>
+                            <option value="low_motherboard">Low-Grade Motherboards (Standard PC)</option>
+                            <option value="ram_cpu">CPUs / RAM Gold-Fingers</option>
+                            <option value="mixed_ewaste">Mixed Household E-Waste</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    <span>Generate Extraction Analytics</span>
+                    <svg class="btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1 8h14M9 2l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+            </form>
+        </section>
+
+        <!-- Results Output Panel Container -->
+        {% if results %}
+        <section class="panel-card results-panel animate-fade-in">
+            
+            <!-- Hero Yield Badge -->
+            <div class="hero-yield-display">
+                <div class="yield-meta">
+                    <span class="pill-label">{{ results.scrap_type }} Batch</span>
+                    <h3>Estimated Recoverable Gold Yield</h3>
+                </div>
+                <div class="yield-value-group">
+                    <span class="gold-mass">{{ results.gold_g }} <span class="g-unit">grams</span></span>
+                    <span class="market-value">Est. Market Value: <strong>${{ results.value_usd }} USD</strong></span>
+                </div>
+            </div>
+
+            <!-- Chemical Execution Roadmap -->
+            <div class="process-roadmap">
+                
+                <!-- Phase 1 -->
+                <div class="roadmap-phase">
+                    <div class="phase-indicator">
+                        <span class="step-num">01</span>
+                        <div class="line-connector"></div>
+                    </div>
+                    <div class="phase-content">
+                        <h4>Phase 1: Hydrometallurgical Dissolution (Aqua Regia)</h4>
+                        <div class="metrics-grid">
+                            <div class="metric-card chem-blue">
+                                <span class="card-label">Hydrochloric Acid (HCl) Volume</span>
+                                <span class="card-value">{{ results.hcl_ml }} <small>mL</small></span>
+                                <div class="chem-properties">
+                                    <span><strong>Molarity:</strong> {{ results.hcl_molarity }}</span>
+                                    <span><strong>Molality:</strong> {{ results.hcl_molality }}</span>
+                                </div>
+                            </div>
+                            <div class="metric-card chem-cyan">
+                                <span class="card-label">Nitric Acid (HNO₃) Volume</span>
+                                <span class="card-value">{{ results.hno3_ml }} <small>mL</small></span>
+                                <div class="chem-properties">
+                                    <span><strong>Molarity:</strong> {{ results.hno3_molarity }}</span>
+                                    <span><strong>Molality:</strong> {{ results.hno3_molality }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="roadmap-phase">
+                    <div class="phase-indicator">
+                        <span class="step-num">02</span>
+                        <div class="line-connector"></div>
+                    </div>
+                    <div class="phase-content">
+                        <h4>Phase 2: Denitration & Gold Precipitation</h4>
+                        <div class="metrics-grid">
+                            <div class="metric-card chem-purple">
+                                <span class="card-label">Urea Dose (Nitric Neutralizer)</span>
+                                <span class="card-value">~{{ results.urea_g }} <small>g</small></span>
+                                <p class="card-context">Eliminates residual free nitric fumes before precipitating.</p>
+                            </div>
+                            <div class="metric-card chem-gold">
+                                <span class="card-label">Sodium Metabisulfite (Na₂S₂O₅)</span>
+                                <span class="card-value">~{{ results.smb_g }} <small>g</small></span>
+                                <p class="card-context">Selective reducing agent to precipitate pure gold powder.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 3 -->
+                <div class="roadmap-phase">
+                    <div class="phase-indicator">
+                        <span class="step-num">03</span>
+                    </div>
+                    <div class="phase-content">
+                        <h4>Phase 3: Sustainability Accounting & Remediation</h4>
+                        <div class="metrics-grid">
+                            <div class="metric-card chem-green">
+                                <span class="card-label">CO₂ Footprint Prevented</span>
+                                <span class="card-value">🍃 {{ results.co2_saved_kg }} <small>kg</small></span>
+                                <p class="card-context">Emissions avoided by shifting supply away from traditional primary mining.</p>
+                            </div>
+                            <div class="metric-card chem-orange">
+                                <span class="card-label">Effluent Neutralizer Required</span>
+                                <span class="card-value">🧪 ~{{ results.bicarbonate_g }} <small>g</small></span>
+                                <p class="card-context">Estimated Sodium Bicarbonates (NaHCO₃) to balance post-process acidic stream pH.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Safety Banner -->
+            <footer class="alert-box-wrapper">
+                <div class="alert-strip"></div>
+                <div class="alert-message">
+                    <h5>Laboratory Protocols Enforced</h5>
+                    <p>Aqua Regia operations form volatile compounds releasing toxic chlorine (Cl₂) and nitrogen dioxide (NO₂) emissions. Calculations are engineered for informational bench metrics. Execution mandates professional localized chemical exhaust hood configurations, acid-scrubbers, and complete chemical-resistant splash PPE.</p>
+                </div>
+            </footer>
+
+        </section>
+        {% endif %}
+
+    </main>
 </div>
 
 </body>
