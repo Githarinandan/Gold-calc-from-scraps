@@ -3,20 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RecycleGold Dashboard</title>
+    <title>RecycleGold — E-Waste Valuation Dashboard</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-
 <div class="dashboard-wrapper">
     <!-- Header Section -->
     <header class="main-header">
         <div class="logo-area">
-            <span class="icon-orb">♻️</span>
+            <div class="icon-orb">♻️</div>
             <div>
                 <h1>RecycleGold</h1>
-                <p class="tagline">E-Waste to Precious Metal Valuation Tool</p>
+                <p class="tagline">E-Waste to Precious Metal Refining Analytical Tool</p>
             </div>
         </div>
     </header>
@@ -24,7 +23,7 @@
     <!-- Error Toast Notification -->
     {% if error %}
         <div class="error-banner">
-            <span class="error-icon">⚠️</span>
+            <span class="error-icon">🛑</span>
             <p>{{ error }}</p>
         </div>
     {% endif %}
@@ -32,40 +31,63 @@
     <!-- Main Workspace Layout -->
     <main class="workspace-grid">
         
-        <!-- Input Panel Card -->
-        <section class="panel-card input-panel">
-            <div class="panel-header">
-                <h3>Calculation Parameters</h3>
-                <p>Input batch weights to simulate chemical processing requirements.</p>
-            </div>
-            
-            <form method="POST" class="interactive-form">
-                <div class="form-group">
-                    <label for="weight">Batch Weight of Tech Scrap</label>
-                    <div class="input-wrapper">
-                        <input type="number" step="0.01" id="weight" name="weight" placeholder="0.00" required>
-                        <span class="unit-badge">KG</span>
+        <!-- Left Sidebar Column Group -->
+        <div class="sidebar-column">
+            <!-- Input Panel Card -->
+            <section class="panel-card input-panel">
+                <div class="panel-header">
+                    <h3>Calculation Parameters</h3>
+                    <p>Configure process metrics by providing precise scrap configuration metrics below.</p>
+                </div>
+                
+                <form method="POST" class="interactive-form">
+                    <div class="form-group">
+                        <label for="weight">Batch Weight of Tech Scrap</label>
+                        <div class="input-wrapper">
+                            <input type="number" step="0.01" id="weight" name="weight" placeholder="0.00" required>
+                            <span class="unit-badge">KG</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="scrap_type">E-Waste Classification Feedstock</label>
+                        <div class="select-wrapper">
+                            <select id="scrap_type" name="scrap_type">
+                                <option value="high_motherboard">High-Grade Motherboards (Server/Telecom)</option>
+                                <option value="low_motherboard">Low-Grade Motherboards (Standard PC)</option>
+                                <option value="ram_cpu">CPUs / RAM Gold-Fingers</option>
+                                <option value="mixed_ewaste">Mixed Household E-Waste</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <span>Generate Extraction Analytics</span>
+                        <svg class="btn-arrow" width="18" height="18" viewBox="0 0 16 16" fill="none">
+                            <path d="M1 8h14M9 2l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Developer Profile & Project Credits Card -->
+            <section class="panel-card credits-panel">
+                <div class="credits-header">
+                    <span class="badge-accent">Project Initiative</span>
+                    <h3>Waste to Wealth</h3>
+                </div>
+                <div class="credits-body">
+                    <p class="dev-meta">
+                        Engineered and developed by <strong>Harinandan S</strong>, a 2nd-year student specializing in <strong>Artificial Intelligence and Data Science</strong>.
+                    </p>
+                    <div class="institution-details">
+                        <span class="college-name">S.A. Engineering College</span>
+                        <p class="college-address">
+                            Poonamallee-Avadi Main Road, Thiruverkadu, <br>
+                            Chennai, Tamil Nadu 600077
+                        </p>
                     </div>
                 </div>
-
-                <div class="form-group">
-                    <label for="scrap_type">E-Waste Classification Feedstock</label>
-                    <div class="select-wrapper">
-                        <select id="scrap_type" name="scrap_type">
-                            <option value="high_motherboard">High-Grade Motherboards (Server/Telecom)</option>
-                            <option value="low_motherboard">Low-Grade Motherboards (Standard PC)</option>
-                            <option value="ram_cpu">CPUs / RAM Gold-Fingers</option>
-                            <option value="mixed_ewaste">Mixed Household E-Waste</option>
-                        </select>
-                    </div>
-                </div>
-
-                <button type="submit" class="btn-primary">
-                    <span>Generate Extraction Analytics</span>
-                    <svg class="btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1 8h14M9 2l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </button>
-            </form>
-        </section>
+            </section>
+        </div>
 
         <!-- Results Output Panel Container -->
         {% if results %}
@@ -79,7 +101,6 @@
                 </div>
                 <div class="yield-value-group">
                     <span class="gold-mass">{{ results.gold_g }} <span class="g-unit">grams</span></span>
-                    <span class="market-value">Est. Market Value: <strong>${{ results.value_usd }} USD</strong></span>
                 </div>
             </div>
 
@@ -93,7 +114,7 @@
                         <div class="line-connector"></div>
                     </div>
                     <div class="phase-content">
-                        <h4>Phase 1: Hydrometallurgical Dissolution (Aqua Regia)</h4>
+                        <h4>Phase 1: Hydrometallurgical Dissolution (Aqua Regia Framework)</h4>
                         <div class="metrics-grid">
                             <div class="metric-card chem-blue">
                                 <span class="card-label">Hydrochloric Acid (HCl) Volume</span>
@@ -127,12 +148,12 @@
                             <div class="metric-card chem-purple">
                                 <span class="card-label">Urea Dose (Nitric Neutralizer)</span>
                                 <span class="card-value">~{{ results.urea_g }} <small>g</small></span>
-                                <p class="card-context">Eliminates residual free nitric fumes before precipitating.</p>
+                                <p class="card-context">Eliminates residual free nitric fumes before initiating selective metal target drop procedures.</p>
                             </div>
                             <div class="metric-card chem-gold">
                                 <span class="card-label">Sodium Metabisulfite (Na₂S₂O₅)</span>
                                 <span class="card-value">~{{ results.smb_g }} <small>g</small></span>
-                                <p class="card-context">Selective reducing agent to precipitate pure gold powder.</p>
+                                <p class="card-context">Selective reducing agent used to precipitate dissolved auric ions directly into pure metallic gold dust.</p>
                             </div>
                         </div>
                     </div>
@@ -149,12 +170,12 @@
                             <div class="metric-card chem-green">
                                 <span class="card-label">CO₂ Footprint Prevented</span>
                                 <span class="card-value">🍃 {{ results.co2_saved_kg }} <small>kg</small></span>
-                                <p class="card-context">Emissions avoided by shifting supply away from traditional primary mining.</p>
+                                <p class="card-context">Net greenhouse gas offset produced by avoiding primary rock extraction methodologies.</p>
                             </div>
                             <div class="metric-card chem-orange">
                                 <span class="card-label">Effluent Neutralizer Required</span>
                                 <span class="card-value">🧪 ~{{ results.bicarbonate_g }} <small>g</small></span>
-                                <p class="card-context">Estimated Sodium Bicarbonates (NaHCO₃) to balance post-process acidic stream pH.</p>
+                                <p class="card-context">Calculated target mass of Sodium Bicarbonates (NaHCO₃) to normalize spent acid waste stream compounds.</p>
                             </div>
                         </div>
                     </div>
@@ -167,15 +188,12 @@
                 <div class="alert-strip"></div>
                 <div class="alert-message">
                     <h5>Laboratory Protocols Enforced</h5>
-                    <p>Aqua Regia operations form volatile compounds releasing toxic chlorine (Cl₂) and nitrogen dioxide (NO₂) emissions. Calculations are engineered for informational bench metrics. Execution mandates professional localized chemical exhaust hood configurations, acid-scrubbers, and complete chemical-resistant splash PPE.</p>
+                    <p>Aqua Regia chemistry operations release volatile, corrosive fumes including Chlorine (Cl₂) and Nitrogen Dioxide (NO₂). These calculations are computed strictly for exploratory research context. Practical verification requires certified custom-built localized fume containment hoods and complete chemical-resistant isolation PPE.</p>
                 </div>
             </footer>
-
         </section>
         {% endif %}
-
     </main>
 </div>
-
 </body>
 </html>
